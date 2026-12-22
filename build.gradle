@@ -1,7 +1,7 @@
 plugins {
     id 'application'
     id 'org.openjfx.javafxplugin' version '0.1.0'
-    id 'org.beryx.jlink' version '3.0.1'
+    id 'org.beryx.jlink' version '4.2.0'
 }
 
 application {
@@ -9,13 +9,13 @@ application {
     mainClass = "org.scenicview.ScenicView"
 }
 group = 'org.scenic-view'
-version = '21.0.1'
+version = '25.0.5'
 
 defaultTasks 'install'
 
 java {
-    sourceCompatibility = '11'
-    targetCompatibility = '11'
+    sourceCompatibility = '25'
+    targetCompatibility = '25'
 }
 
 repositories {
@@ -34,7 +34,7 @@ sourceSets {
 }
 
 javafx {
-    version = '21.0.1'
+    version = '25.0.5'
     modules = ['javafx.web', 'javafx.fxml', 'javafx.swing']
 }
 
@@ -54,10 +54,6 @@ run {
 	dependsOn jar
 }
 
-artifacts {
-    archives(jar)
-}
-
 ext.platform = osdetector.os == 'osx' ? 'mac' : osdetector.os == 'windows' ? 'win' : osdetector.os
 
 jlink {
@@ -75,4 +71,25 @@ tasks.jlink.doLast {
         from layout.buildDirectory.file("libs/scenicview.jar")
         into layout.buildDirectory.dir("scenicview/lib")
     }
+}
+
+// The jlinkZip task of the jlink plugin does not preserve the Unix file permissions (bin/java, bin/scenicView, ...),
+// which makes the launcher unusable once the zip is extracted on macOS/Linux. Zip the image with Gradle's own Zip task instead.
+def packageImage = tasks.register('packageImage', Zip) {
+    dependsOn tasks.jlink
+    from(layout.buildDirectory) {
+        include 'scenicview/**'
+        eachFile { details ->
+            if (!details.directory && details.file.canExecute()) {
+                details.permissions { unix('rwxr-xr-x') }
+            }
+        }
+    }
+    destinationDirectory = layout.buildDirectory.dir('dist')
+    archiveFileName = "scenicview-${JavaVersion.current()}-${platform}.zip"
+}
+
+tasks.named('jlinkZip') {
+    setActions([])
+    dependsOn packageImage
 }

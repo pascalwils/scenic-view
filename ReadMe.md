@@ -28,13 +28,13 @@ Scenic View has releases for JDK 8, JDK 9, JDK 11, and JDK 21:
 
 For more information about JavaFX, see https://openjfx.io/openjfx-docs/.
 
-## Scenic View for JDK 11+
+## Scenic View for JDK 25+
 
 ### How to build
 
-Install a valid Java 17+ version, and set `JAVA_HOME` accordingly.
+Install a valid Java 25+ version, and set `JAVA_HOME` accordingly.
 
-The project is managed by gradle, so is not necessary to download the JavaFX 21.0.1 SDK.
+The project is managed by gradle, so is not necessary to download the JavaFX 25 SDK.
 
 To build the project, type:
 
@@ -68,10 +68,10 @@ or if you build a custom image:
 
 Then run a JavaFX application and it will be detected by Scenic View.
 
-Alternatively, you can also run the `scenicview.jar` in any platform, providing that JDK 11 and JavaFX SDK 11 are installed:
+Alternatively, you can also run the `scenicview.jar` in any platform, providing that JDK 25 and JavaFX SDK 25 are installed:
 
 	cd build/libs/
-	java --module-path /path-to/javafx-21.0.1-sdk/lib --add-modules javafx.web,javafx.fxml,javafx.swing -jar scenicview.jar
+	java --module-path /path-to/javafx-25.0.5-sdk/lib --add-modules javafx.web,javafx.fxml,javafx.swing -jar scenicview.jar
 
 ##### Notes
 
